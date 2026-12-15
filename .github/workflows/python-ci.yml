@@ -26,6 +26,7 @@ jobs:
 
             - uses: actions/setup-python@v5
               with:
+                max-parallel: 1
                 python-version: ${{ matrix.python-version }}
 
             - name: start testing ${{ env.APP_NAME }}
