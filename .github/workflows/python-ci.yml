@@ -30,6 +30,7 @@ jobs:
 
             - name: start testing ${{ env.APP_NAME }}
               run: |
+                python -m pip install --upgrade pytest
                 echo "testing application $APP_NAME"
                 python --version
                 python -m pytest 
