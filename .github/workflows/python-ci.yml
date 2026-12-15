@@ -18,9 +18,21 @@ jobs:
     test:
         needs: build
         runs-on: ubuntu-latest
+        strategy:
+            matrix: 
+                python-version: ["3.10","3.11","3.12"]
         steps:
+            - uses: actions/checkout@v4
+
+            - uses: actions/setup-python@v5
+              with:
+                python-version: ${{ matrix.python-version }}
+
             - name: start testing ${{ env.APP_NAME }}
-              run: echo "testing application $APP_NAME"
+              run: |
+                echo "testing application $APP_NAME"
+                python --version
+                python -m pytest 
 
     package:
         env:
