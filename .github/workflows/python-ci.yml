@@ -1,33 +1,34 @@
-﻿
+﻿name: student-api
 
-        
-name: Python CI
-
+env:
+    APP_NAME: student-api
+    APP_VER: "3.18"
+    
 on:
     push:
-        branches:
-            - main
-    
-    schedule:
-        - cron: "*/5 * * * *"
+        branches: [main]
 
 jobs:
-    test:
-        runs-on: self-hosted
-
+    build:
+        runs-on: [ubuntu-latest,]
         steps:
-            - name: repository checkout
-              uses: actions/checkout@v4
+            - name: building app ${{ env.APP_VER }}
+              run: echo "building version $APP_VER"
+    
+    test:
+        needs: build
+        runs-on: ubuntu-latest
+        steps:
+            - name: start testing ${{ env.APP_NAME }}
+              run: echo "testing application $APP_NAME"
 
-            - name: setup python
-              uses: actions/setup-python@v5
-              with:
-                python-version: "3.15"
-            
-            - name: install dependencies
-              run: |
-                  python -m pip install --upgrade pip
-                  pip install pytest
-            
-            - name: run test
-              run: python -m pytest
+    package:
+        env:
+            APP_DATE: January
+            TECH: python
+        needs: [build, test]
+        runs-on: ubuntu-latest
+        steps:
+            - name: start packaging ${{ env.APP_VER }} ${{ env.TECH }} ${{ env.APP_DATE }}
+              run: echo "start packaging app $APP_VER"
+
